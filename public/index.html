@@ -1,0 +1,390 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberShield Quest</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <section id="login-screen" class="screen active-screen">
+      <div class="hero-panel auth-panel">
+        <div class="hero-title">
+          <div class="hero-label">Access Control</div>
+          <h1>Welcome to CyberShield Quest</h1>
+          <p>Register or log in to save your progress and link results to your account.</p>
+        </div>
+      </div>
+      <div class="auth-card card">
+        <div class="auth-toggle">
+          <button id="auth-mode-login" class="secondary-button auth-toggle-button active">Login</button>
+          <button id="auth-mode-register" class="secondary-button auth-toggle-button">Register</button>
+        </div>
+        <div class="auth-fields">
+          <div class="auth-field" id="auth-name-field">
+            <label for="auth-name">Name</label>
+            <input id="auth-name" type="text" placeholder="Enter your name" />
+          </div>
+          <div class="auth-field">
+            <label for="auth-email">Email</label>
+            <input id="auth-email" type="email" placeholder="Enter your email" />
+          </div>
+          <div class="auth-field">
+            <label for="auth-password">Password</label>
+            <input id="auth-password" type="password" placeholder="Enter your password" />
+          </div>
+        </div>
+        <div class="case-actions auth-actions">
+          <button type="button" id="auth-submit" class="primary-button">Login</button>
+          <button type="button" id="auth-skip" class="secondary-button">Continue as Cyber Trainee</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard-screen" class="screen">
+      <div class="hero-panel">
+        <div class="hero-title">
+          <div class="hero-label">Cyber Operations</div>
+          <h1>Welcome, <span id="dashboard-user-name">Cyber Trainee</span></h1>
+          <p>Enter mission control to investigate threats, collect evidence, and defend the network.</p>
+        </div>
+        <div class="hero-action">
+          <button id="enter-control" class="primary-button large-button">Enter Mission Control</button>
+        </div>
+      </div>
+      <div class="dashboard-grid">
+        <div class="dashboard-card profile-card">
+          <div class="card-title">Operator Profile</div>
+          <div class="profile-item"><span>Rank</span><strong>Cyber Trainee</strong></div>
+          <div class="profile-item"><span>Badge</span><strong id="dashboard-badge">Threat Tracker</strong></div>
+          <div class="profile-item"><span>Mission Hours</span><strong>8h 24m</strong></div>
+        </div>
+        <div class="dashboard-card stat-card">
+          <div class="card-title">Security Health</div>
+          <div class="stat-value" id="dashboard-health">100%</div>
+          <div class="stat-subtitle" id="dashboard-risk">Low Risk</div>
+        </div>
+        <div class="dashboard-card stat-card">
+          <div class="card-title">Total Score</div>
+          <div class="stat-value" id="dashboard-score">0</div>
+          <div class="stat-subtitle">Evidence points earned</div>
+        </div>
+        <div class="dashboard-card stat-card wallet-card">
+          <div class="card-title">Security Credits</div>
+          <div class="stat-value" id="dashboard-credits">1000</div>
+          <div class="stat-subtitle">Available cyber funds</div>
+        </div>
+        <div class="dashboard-card stat-card">
+          <div class="card-title">Missions Completed</div>
+          <div class="stat-value" id="dashboard-completed">0</div>
+          <div class="stat-subtitle">Investigations closed</div>
+        </div>
+        <div class="dashboard-card stat-card">
+          <div class="card-title">Threats Detected</div>
+          <div class="stat-value" id="dashboard-threats">0</div>
+          <div class="stat-subtitle">Active cases flagged</div>
+        </div>
+        <div class="dashboard-card stat-card">
+          <div class="card-title">Training Mode</div>
+          <div class="stat-value">Active</div>
+          <div class="stat-subtitle">Live scenario engine</div>
+        </div>
+        <div class="dashboard-card stat-card">
+          <div class="card-title">Threat Database</div>
+          <div class="stat-value">23</div>
+          <div class="stat-subtitle">Known signatures</div>
+        </div>
+        <div class="dashboard-card badge-summary-card">
+          <div class="card-title">Achievement</div>
+          <div class="badge-display" id="dashboard-earned-badges">Cyber Shield Initiate</div>
+          <p id="dashboard-badge-description">Complete missions to upgrade your badge and control-room status.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pre-test-screen" class="screen">
+      <div class="page-header">
+        <div>
+          <div class="hero-label">Pre-Test</div>
+          <h2>Social engineering awareness check</h2>
+          <p>Measure your threat awareness before launch.</p>
+        </div>
+        <button id="pretest-skip" class="secondary-button">Skip Pre-Test</button>
+      </div>
+      <div class="case-file-card card test-card">
+        <div class="case-header">
+          <div>
+            <div class="hero-label">Baseline Check</div>
+            <h2 id="pre-test-title">Question 1</h2>
+            <p id="pre-test-instructions">Choose the best answer for each scenario.</p>
+          </div>
+          <div class="case-quick-stats">
+            <div><strong>Question</strong><span id="pre-test-progress">1 / 5</span></div>
+            <div><strong>Score</strong><span id="pre-test-score">0</span></div>
+            <div><strong>Max</strong><span>5</span></div>
+          </div>
+        </div>
+        <div class="case-file-grid">
+          <div class="case-block">
+            <div class="block-label">Scenario</div>
+            <p id="pre-test-question"></p>
+          </div>
+          <div class="case-block">
+            <div class="block-label">Select an answer</div>
+            <div id="pre-test-answers" class="test-answers"></div>
+          </div>
+        </div>
+        <div class="case-actions">
+          <button id="pre-test-submit" class="primary-button">Submit Answer</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission-map-screen" class="screen">
+      <div class="page-header">
+        <div>
+          <div class="hero-label">Mission Control</div>
+          <h2>Operational mission map</h2>
+          <p>Select the next investigation and review the evidence objectives before launch.</p>
+        </div>
+        <button id="dashboard-back" class="secondary-button">Back to Dashboard</button>
+      </div>
+      <div class="mission-grid" id="mission-cards"></div>
+    </section>
+
+    <section id="case-file-screen" class="screen">
+      <div class="case-file-card card">
+        <div class="case-header">
+          <div>
+            <div class="hero-label">Case File</div>
+            <h2 id="case-title">Case #001</h2>
+            <p id="case-summary">Review the threat file and begin the investigation.</p>
+          </div>
+          <div class="case-quick-stats">
+            <div><strong>Case ID</strong><span id="case-id">#0000</span></div>
+            <div><strong>Threat Type</strong><span id="case-type">Phishing</span></div>
+            <div><strong>Risk</strong><span id="case-risk">High</span></div>
+          </div>
+        </div>
+        <div class="case-file-grid">
+          <div class="case-block">
+            <div class="block-label">Mission Objective</div>
+            <p id="case-objective"></p>
+          </div>
+          <div class="case-block">
+            <div class="block-label">Evidence Required</div>
+            <ul id="case-evidence"></ul>
+          </div>
+          <div class="case-block">
+            <div class="block-label">Success Condition</div>
+            <p id="case-success"></p>
+          </div>
+          <div class="case-block">
+            <div class="block-label">Risk Warning</div>
+            <p id="case-warning"></p>
+          </div>
+        </div>
+        <div class="case-actions">
+          <button id="begin-investigation" class="primary-button">Begin Investigation</button>
+          <button id="case-map" class="secondary-button">Return to Mission Map</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission-screen" class="screen">
+      <div class="mission-header-bar">
+        <div>
+          <div class="hero-label" id="mission-hero-label">Investigation</div>
+          <h2 id="mission-heading">Suspicious Inbox</h2>
+          <p id="mission-description">Assess the evidence and collect threat artifacts.</p>
+          <p id="mission-instruction" class="mission-instruction">Complete the mission objective by following the instructions.</p>
+        </div>
+        <div class="mission-status">
+          <div class="status-pill">Health <span id="mission-health">100%</span></div>
+          <div class="status-pill">Risk <span id="mission-risk">Low</span></div>
+          <div class="status-pill">Score <span id="mission-score">0</span></div>
+          <div class="status-pill wallet-pill">Credits <span id="mission-credits">1000</span></div>
+        </div>
+      </div>
+      <div class="mission-layout">
+        <div class="mission-main" id="mission-main"></div>
+        <aside class="mission-sidebar">
+          <div class="evidence-panel">
+            <div class="panel-title">Evidence Collected</div>
+            <ul id="evidence-log"></ul>
+          </div>
+          <div class="log-panel">
+            <div class="panel-title">Investigation Log</div>
+            <div id="activity-log" class="terminal-log"></div>
+          </div>
+          <div class="toolkit-panel card">
+            <div class="panel-title">Cyber Toolkit</div>
+            <div class="toolkit-wallet">Wallet <strong id="toolkit-credits">1000</strong> SC</div>
+            <div class="toolkit-grid" id="toolkit-panel"></div>
+            <div class="toolkit-status" id="toolkit-status">Choose a tool to analyze the threat and log stronger evidence.</div>
+          </div>
+          <div class="result-log card credit-log">
+            <div class="panel-title">Credit Wallet</div>
+            <div id="credit-transaction-log" class="terminal-log"></div>
+          </div>
+        </aside>
+      </div>
+      <div class="mission-footer" id="mission-footer">
+        <div class="mission-footer-inner">
+          <button id="mission-back" class="secondary-button">Back to Mission Map</button>
+          <button id="mission-restart" class="secondary-button">Restart Mission</button>
+          <button id="mission-complete" class="primary-button" disabled>Complete Mission</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission-result-screen" class="screen">
+      <div class="result-grid">
+        <div class="result-card card">
+          <div class="hero-label">Mission Debrief</div>
+          <h2 id="result-heading">Case Closed</h2>
+          <p id="result-summary">Review the evidence and mission outcome.</p>
+          <div class="result-metrics">
+            <div><strong>Evidence Found</strong><span id="result-found">0</span></div>
+            <div><strong>Evidence Missed</strong><span id="result-missed">0</span></div>
+            <div><strong>Correct Decisions</strong><span id="result-correct">0</span></div>
+            <div><strong>Risky Decisions</strong><span id="result-risky">0</span></div>
+            <div><strong>Security Credits</strong><span id="result-credits">0</span></div>
+            <div><strong>Loss Avoided</strong><span id="result-loss-avoided">$0</span></div>
+            <div><strong>Loss Caused</strong><span id="result-loss-caused">$0</span></div>
+            <div><strong>Final Grade</strong><span id="result-grade">B</span></div>
+          </div>
+          <div class="debrief-panel">
+            <div><strong>What went well</strong><p id="result-debrief-good">Collected strong evidence and identified the attack pattern.</p></div>
+            <div><strong>Risky mistakes</strong><p id="result-debrief-bad">No risky choices were made.</p></div>
+            <div><strong>Attacker objective</strong><p id="result-debrief-objective">The attacker aimed to steal credentials and access secure systems.</p></div>
+            <div><strong>Real-world consequence</strong><p id="result-debrief-consequence">Phishing campaigns can lead to account takeover and financial loss.</p></div>
+            <div><strong>Safer action</strong><p id="result-debrief-safer">Use verification tools and never share OTP codes.</p></div>
+            <div><strong>Lesson learned</strong><p id="result-lesson">Review the result and apply safer browsing habits next time.</p></div>
+          </div>
+          <div id="result-mission-badge" class="result-badge"></div>
+          <div class="button-row">
+            <button id="result-map" class="secondary-button">Back to Mission Map</button>
+            <button id="result-next" class="primary-button">Continue</button>
+          </div>
+        </div>
+        <div class="result-log card">
+          <div class="panel-title">Evidence Breakdown</div>
+          <div id="result-evidence-detail" class="terminal-log"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="post-test-screen" class="screen">
+      <div class="page-header">
+        <div>
+          <div class="hero-label">Post-Test</div>
+          <h2>Final awareness check</h2>
+          <p>Answer the final questions to measure your improvement.</p>
+        </div>
+      </div>
+      <div class="case-file-card card test-card">
+        <div class="case-header">
+          <div>
+            <div class="hero-label">Final Check</div>
+            <h2 id="post-test-title">Question 1</h2>
+            <p id="post-test-instructions">Choose the best answer for each social engineering scenario.</p>
+          </div>
+          <div class="case-quick-stats">
+            <div><strong>Question</strong><span id="post-test-progress">1 / 5</span></div>
+            <div><strong>Score</strong><span id="post-test-score">0</span></div>
+            <div><strong>Max</strong><span>5</span></div>
+          </div>
+        </div>
+        <div class="case-file-grid">
+          <div class="case-block">
+            <div class="block-label">Scenario</div>
+            <p id="post-test-question"></p>
+          </div>
+          <div class="case-block">
+            <div class="block-label">Select an answer</div>
+            <div id="post-test-answers" class="test-answers"></div>
+          </div>
+        </div>
+        <div class="case-actions">
+          <button id="post-test-submit" class="primary-button">Submit Answer</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="final-summary-screen" class="screen">
+      <div class="final-summary-card card">
+        <div class="hero-label">Operation Complete</div>
+        <h2>Final Report</h2>
+        <p id="final-report-text">You completed the mission series. Review your overall investigation performance.</p>
+        <div class="final-metrics">
+          <div><strong>Total Score</strong><span id="final-score">0</span></div>
+          <div><strong>Security Credits</strong><span id="final-credits">1000</span></div>
+          <div><strong>Loss Avoided</strong><span id="final-loss-avoided">$0</span></div>
+          <div><strong>Loss Caused</strong><span id="final-loss-caused">$0</span></div>
+          <div><strong>Pre-Test</strong><span id="final-pre-test">0 / 5</span></div>
+          <div><strong>Post-Test</strong><span id="final-post-test">0 / 5</span></div>
+          <div><strong>Improvement</strong><span id="final-improvement">0%</span></div>
+          <div><strong>Final Health</strong><span id="final-health">100%</span></div>
+          <div><strong>User</strong><span id="final-user-name">Cyber Trainee</span></div>
+          <div><strong>Email</strong><span id="final-user-email">guest@cybershield.quest</span></div>
+          <div><strong>Badge Earned</strong><span id="final-badge">Threat Tracker</span></div>
+          <div><strong>Operational Grade</strong><span id="final-grade">A</span></div>
+          <div><strong>Saved Result</strong><span id="final-saved-status">Pending</span></div>
+        </div>
+        <div id="final-badges-earned" class="final-badges-earned"></div>
+        <div class="final-summary-meta">
+          <div><strong>Best Badge</strong><span id="final-best-badge">None</span></div>
+          <div><strong>Cyber Readiness</strong><span id="final-readiness-level">N/A</span></div>
+        </div>
+        <div class="final-credit-history card credit-log">
+          <div class="panel-title">Security Credit History</div>
+          <div id="final-credit-transactions" class="terminal-log"></div>
+        </div>
+        <div class="timeline-panel">
+          <div class="panel-title">Attack Timeline</div>
+          <div class="timeline-track" id="attack-timeline">
+            <div class="timeline-stage" data-step="1">1. Phishing Email</div>
+            <div class="timeline-stage" data-step="2">2. Fake Website</div>
+            <div class="timeline-stage" data-step="3">3. WhatsApp Follow-Up</div>
+            <div class="timeline-stage" data-step="4">4. OTP Request</div>
+            <div class="timeline-stage" data-step="5">5. Impersonation Call</div>
+            <div class="timeline-stage" data-step="6">6. Final Decision</div>
+          </div>
+        </div>
+        <div class="lesson-panel" id="final-lesson"></div>
+        <div class="coach-panel card">
+          <div class="panel-title">Adaptive Cyber Coach</div>
+          <p id="coach-message">The Cyber Coach will summarize your risk profile here.</p>
+          <div class="coach-metrics">
+            <div><strong>Readiness</strong><span id="coach-readiness">N/A</span></div>
+            <div><strong>Weakest Area</strong><span id="coach-weakest">N/A</span></div>
+            <div><strong>Strongest Behaviour</strong><span id="coach-strongest">N/A</span></div>
+          </div>
+          <div class="coach-heatmap-panel">
+            <div class="panel-title">Risk Heatmap</div>
+            <div id="coach-heatmap" class="coach-heatmap"></div>
+          </div>
+          <div class="coach-recommendations">
+            <div class="panel-title">Recommended Actions</div>
+            <div id="coach-recommendations-list" class="recommendation-list"></div>
+          </div>
+        </div>
+        <div class="button-row">
+          <button id="view-saved-results-button" class="secondary-button">View Saved Results</button>
+        </div>
+        <div id="saved-results-panel" class="saved-results-panel hidden">
+          <div class="panel-title">Saved Results</div>
+          <div id="saved-results-list" class="saved-results-list">No results saved yet.</div>
+        </div>
+        <button id="restart-button" class="primary-button">Restart Operation</button>
+      </div>
+    </section>
+
+    <div id="feedback-toast" class="feedback-toast hidden"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
